@@ -1,0 +1,18 @@
+{
+  "Type": "content",
+  "ModID": "unchained",
+  "Name": "Eidolon Unchained",
+  "Description": "Adds a walking Eidolon with multiple devastating attacks.",
+  "Authors": [
+    "Nezzych"
+  ],
+  "Contributors": [
+    "Tomoyuki"
+  ],
+  "Version": "1.0.0",
+  "Dependencies": {
+    "game": "1.21.0"
+  },
+  "RequiredOnClient": true,
+  "RequiredOnServer": true
+}

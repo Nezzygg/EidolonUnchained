@@ -1,0 +1,229 @@
+{
+	"code": "unchained",
+	"class": "EntityEidolon",
+	"tags": ["mechanical", "habitat-land","boss"],
+	"weight": 2500,
+	"hitboxSize": { "x": 1.5, "y": 3.5 },
+	"deadHitboxSize": { "x": 1.7, "y": 1.5 },
+	"eyeHeight": 3.8,
+	"drops": [
+		{
+						"type": "item",
+						"code": "game:gear-rusty",
+						"quantity": {
+							"avg": 20,
+							"var": 3
+						}
+					},
+					{
+						"type": "item",
+						"code": "game:gear-temporal",
+						"quantity": {
+							"avg": 3,
+							"var": 2
+						}
+					},
+					{
+						"type": "item",
+						"code": "game:rustypart-eidolon2tr",
+						"quantity": {
+							"avg": 1,
+							"var": 3
+						}
+					}
+	],
+	"client": {
+		"renderer": "Shape",
+		"pitchStep": true,
+		"shape": { "base": "unchained:entity/humanoid/unchained" },
+		"textures": {
+			"reedrope": {"base":"game:block/cloth/reedrope"},
+		    "fire-red": {"base":"game:block/fire-red"},
+		    "poor": {"base":"game:block/leather/poor"},
+		    "lattice": {"base":"game:block/machine/lattice"},
+		    "rustyglow": {"base":"game:block/machine/statictranslocator/rustyglow"},
+		    "chain-rust": {"base":"game:block/metal/tarnished/chain-rust"},
+		    "rusty-iron": {"base":"game:block/metal/tarnished/rusty-iron"},
+		    "steel": {"base":"game:block/metal/tarnished/steel"},
+		    "charred": {"base":"game:block/wood/charred"}
+		},
+		"behaviors": [
+			{ "code": "repulseagents", "movable": false }, 
+			{ "code": "controlledphysics", "stepHeight": 1.1251 }, 
+			{ "code": "interpolateposition" },
+			{ "code": "boss", "bossHpBarRange": 30, "musicTrack": "game:theresonancearchives-eidolon" }
+		],
+		"animations": [
+			{ 
+				"code": "idle",
+				"animation": "stand-idle",
+				"blendMode": "Average", 
+				"triggeredBy": { "defaultAnim": true }
+			},
+			{
+				"code": "die",
+				"animation": "stand-die", 
+				"animationSpeed": 0.5,
+				"weight": 10,
+				"blendMode": "Average",
+				"triggeredBy": { "onControls": ["dead"] }
+			},
+			{
+				"code": "hurt",
+				"animation": "stand-hurteye", 
+				"animationSpeed": 2,
+				"weight": 10,
+				"blendMode": "Average" 
+			},
+			{ 
+				"code": "standwalk", 
+				"animation": "stand-walk",
+				"blendMode": "Average"
+			},
+			{ 
+				"code": "standrun", 
+				"animation": "stand-run",
+				"blendMode": "Average"
+			}
+		]
+	},
+	"server": {
+		"behaviors": [
+			{ "code": "repulseagents", "movable": false }, 
+			{ "code": "controlledphysics", "stepHeight": 1.1251 },
+			{ "code": "reviveondeath", "minHours": 168, "maxHours": 192 },
+			{ "code": "health", "currenthealth": 500, "maxhealth": 500 },
+			{
+				"code": "emotionstates",
+				"states": [ { "code": "aggressiveondamage", "duration": 200, "chance": 1, "slot": 0, "priority": 0.5, "accumType": "noaccum" }]
+			},
+			{
+				"code": "taskai",
+				"aitasks": [
+					{
+						"code": "eidolonmeleeattack",
+						"entityCodes": ["player"],
+						"priority": 2,
+						"damage": 25,
+						"damageTier": 4,
+						"damageType": "SlashingAttack",
+						"knockbackStrength": 3,
+						"mincooldown": 250, 
+						"maxcooldown": 1000, 
+						"damagePlayerAtMs": 1250,
+						"attackDurationMs": 1850,
+						"attackAngleRangeDeg": 360,
+						"animation": "stand-slash",
+						"animationSpeed": 1,
+						"sound": "creature/drifter-hit",
+						"soundStartMs": 400,
+						"minDist": 4,
+						"minVerDist": 4
+					},
+					{
+						"code": "throwatentity",
+						"entityCodes": ["player"],
+						"projectileCode": "game:thrownboulder-granite",
+						"projectileDamage": 15,
+						"damageTier": 4,
+						"priority": 1.55,
+						"priorityForCancel": 9,
+						"mincooldown": 1000, 
+						"maxcooldown": 2000, 
+						"durationMs": 2166,
+						"releaseAtMs": 1400,
+						"seekingRange": 30,
+						"sound": "game:creature/eidolon/throw",
+						"soundStartMs": 200,
+						"soundRange": 32,
+						"animationSpeed": 1.25,
+						"animation": "stand-throw",
+						"immobile": true,
+						"maxTurnAngleDeg": 35,
+						"maxOffAngleThrowDeg": 85
+					},
+					{
+						"code": "eidolonslam",
+						"entityCodes": ["player"],
+						"projectileCode": "game:thrownboulder-granite",
+						"creatureCode": "game:locust-bronze",
+						"projectileDamage": 16,
+						"projectileDamageTier": 4,
+						"priority": 1.5,
+						"priorityForCancel": 9,
+						"mincooldown": 1000, 
+						"maxcooldown": 3000, 
+						"durationMs": 1433,
+						"releaseAtMs": 1333,
+						"seekingRange": 15,
+						"animationSpeed": 1,
+						"animation": "stand-slam",
+						"sound": "game:creature/eidolon/rockfallslam",
+						"soundStartMs": 1200
+					},
+					{
+						"code": "seekentity",
+						"entityCodes": ["player"],
+						"priority": 1.5,
+						"mincooldown": 400, 
+						"maxcooldown": 800, 
+						"movespeed": 0.050,
+						"seekingRange": 50,
+						"animationSpeed": 1,
+						"animation": "stand-run"
+					},
+					{
+						"code": "bellalarm",
+						"onNearbyEntityCodes": ["player"],
+						"spawnMobs": [
+							"drifter-deep",
+							"drifter-tainted",
+							"drifter-tainted",
+							"drifter-corrupt",
+							"shiver-deep",
+							"bowtorn-deep",
+							"locust-corrupt"
+						],
+						"spawnMaxQuantity": 6,
+						"spawnIntervalMsMin": 1000,
+						"spawnIntervalMsMax": 5000,
+						"spawnRange": 12,
+						"priority": 1.5,
+						"seekingRange": 20
+					},
+					{
+						"code": "wander", 
+						"priority": 0.99,
+						"priorityForCancel": 1.1,
+						"movespeed": 0.020,
+						"animationSpeed": 0.5,
+						"animation": "stand-walk",
+						"preferredLightLevel": 15
+					}
+				]
+			},
+			{ "code": "entitystatetags" }
+		],
+		"spawnconditions": {
+			"runtime": {
+				"group": "hostile",
+				"maxQuantity": 1,
+				"maxLightLevel": 26,
+				"minLightLevel": 0,
+				"chance": 0.8,
+				"lightLevelType": "OnlyBlockLight",
+				"groupSize": { "dist": "uniform", "avg": 1, "var": 0 },
+				"insideBlockCodes": ["game:air","game:loosestones-*"],
+				"minY": 0,
+				"maxY": 0.35
+			}
+		}
+	},
+	
+	"idleSoundRange": 14,
+	"sounds": {
+		"hurt": "game:creature/eidolon/hit",
+		"death": "game:creature/eidolon/death"
+		
+	}
+}
